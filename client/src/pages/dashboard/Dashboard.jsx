@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import DashboardCard from "../../common/DashboardCard/";
+import DashboardCard from '../../common/DashboardCard'
 import { getDashboardCounts } from "../../services/dashboardService";
 
 const Dashboard = () => {
@@ -18,36 +18,35 @@ const Dashboard = () => {
       <h3 className="mb-4">Dashboard</h3>
 
       <div className="row g-4">
+        {/* BOOK SETS */}
         <DashboardCard
           title="Total Book Sets"
           count={counts.totalBookSets}
           description="Manage all school book sets"
           bg="bg-primary"
-          link="/book-sets"
+          viewLink="/book-sets"
+          createLink="/book-sets/create"
         />
 
+        {/* BOOKS */}
         <DashboardCard
           title="Books"
           count={counts.totalBooks}
           description="Manage books inventory"
           bg="bg-success"
-          link="/books"
+          viewLink="/books"
+          createLink="/books/create"
         />
 
+        {/* ACADEMIC YEARS */}
         <DashboardCard
           title="Academic Years"
           count={counts.totalYears}
           description="Manage academic years"
           bg="bg-warning text-dark"
-          link="/academic-years"
+          viewLink="/academic-years"
+          createLink="/academic-years/create"
         />
-      </div>
-
-      <div className="mt-5">
-        <h5>Quick Actions</h5>
-        <a href="/book-sets/create" className="btn btn-outline-primary me-2">
-          + Create Book Set
-        </a>
       </div>
     </div>
   );

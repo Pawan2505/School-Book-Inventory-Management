@@ -3,7 +3,7 @@ import {
   getBoards,
   getMediums,
   getClasses,
-  getYears
+  getAcademicYears
 } from "../../services/masterService";
 import { getBooks } from "../../services/bookService";
 import { createBookSet } from "../../services/bookSetService";
@@ -29,7 +29,7 @@ const CreateBookSet = () => {
     getBoards().then(r => setBoards(r.data.data));
     getMediums().then(r => setMediums(r.data.data));
     getClasses().then(r => setClasses(r.data.data));
-    getYears().then(r => setYears(r.data.data));
+    getAcademicYears().then(r => setYears(r.data.data));
     getBooks().then(r => setBooks(r.data.data));
   }, []);
 
@@ -45,10 +45,9 @@ const CreateBookSet = () => {
     });
   };
 
-  // SUBMIT HANDLER (IMPORTANT)
+  // SUBMIT HANDLER
   const handleSubmit = async () => {
     try {
-      // VALIDATION
       if (
         !form.board_id ||
         !form.medium_id ||
@@ -62,10 +61,8 @@ const CreateBookSet = () => {
       }
 
       const res = await createBookSet(form);
-
       alert(res.data.message || "Book Set Created Successfully");
 
-      // RESET FORM
       setForm({
         board_id: "",
         medium_id: "",
@@ -74,12 +71,9 @@ const CreateBookSet = () => {
         set_name: "",
         books: []
       });
-
     } catch (error) {
       console.error(error);
-      alert(
-        error.response?.data?.message || "Failed to create book set"
-      );
+      alert(error.response?.data?.message || "Failed to create book set");
     }
   };
 
@@ -177,12 +171,10 @@ const CreateBookSet = () => {
         </tbody>
       </table>
 
-      {/* PREVIEW */}
       <div className="alert alert-info">
         Total Books Selected: {form.books.length}
       </div>
 
-      {/* SAVE BUTTON */}
       <button className="btn btn-success" onClick={handleSubmit}>
         Save Book Set
       </button>

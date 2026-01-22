@@ -37,6 +37,39 @@ exports.getBoards = async (req, res) => {
   }
 };
 
+// UPDATE BOARD
+exports.updateBoard = async (req, res) => {
+  try {
+    const board = await Board.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json({
+      message: "Board updated successfully",
+      data: board
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update board",
+      error: error.message
+    });
+  }
+};
+
+// DELETE BOARD
+exports.deleteBoard = async (req, res) => {
+  try {
+    await Board.findByIdAndDelete(req.params.id);
+    res.json({ message: "Board deleted successfully" });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete board",
+      error: error.message
+    });
+  }
+};
+
 /* ===================== MEDIUM ===================== */
 
 // CREATE MEDIUM
@@ -66,6 +99,39 @@ exports.getMediums = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed to fetch mediums",
+      error: error.message
+    });
+  }
+};
+
+// UPDATE MEDIUM
+exports.updateMedium = async (req, res) => {
+  try {
+    const medium = await Medium.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json({
+      message: "Medium updated successfully",
+      data: medium
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update medium",
+      error: error.message
+    });
+  }
+};
+
+// DELETE MEDIUM
+exports.deleteMedium = async (req, res) => {
+  try {
+    await Medium.findByIdAndDelete(req.params.id);
+    res.json({ message: "Medium deleted successfully" });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete medium",
       error: error.message
     });
   }
@@ -105,36 +171,91 @@ exports.getClasses = async (req, res) => {
   }
 };
 
-/* ===================== ACADEMIC YEAR ===================== */
-
-// CREATE ACADEMIC YEAR
-exports.createAcademicYear = async (req, res) => {
+// UPDATE CLASS
+exports.updateClass = async (req, res) => {
   try {
-    const year = await AcademicYear.create(req.body);
-    res.status(201).json({
-      message: "Academic year created successfully",
-      data: year
+    const classData = await ClassModel.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json({
+      message: "Class updated successfully",
+      data: classData
     });
   } catch (error) {
     res.status(500).json({
-      message: "Failed to create academic year",
+      message: "Failed to update class",
       error: error.message
     });
   }
 };
 
-// GET ACADEMIC YEARS
+// DELETE CLASS
+exports.deleteClass = async (req, res) => {
+  try {
+    await ClassModel.findByIdAndDelete(req.params.id);
+    res.json({ message: "Class deleted successfully" });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete class",
+      error: error.message
+    });
+  }
+};
+
+/* ===================== ACADEMIC YEAR ===================== */
+
+// CREATE
+exports.createAcademicYear = async (req, res) => {
+  try {
+    const year = await AcademicYear.create(req.body);
+    res.status(201).json({
+      message: "Academic Year created successfully",
+      data: year
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// GET ALL
 exports.getAcademicYears = async (req, res) => {
   try {
     const years = await AcademicYear.find();
+    res.json({ data: years });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+// UPDATE ACADEMIC YEAR
+exports.updateAcademicYear = async (req, res) => {
+  try {
+    const updated = await AcademicYear.findByIdAndUpdate(
+      req.params.id,
+      { year_range: req.body.year_range },
+      { new: true }
+    );
+
+    if (!updated) {
+      return res.status(404).json({ message: "Academic Year not found" });
+    }
+
     res.status(200).json({
-      message: "Academic years fetched successfully",
-      data: years
+      message: "Academic Year updated successfully",
+      data: updated
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Failed to fetch academic years",
-      error: error.message
-    });
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// DELETE ACADEMIC YEAR
+exports.deleteAcademicYear = async (req, res) => {
+  try {
+    await AcademicYear.findByIdAndDelete(req.params.id);
+    res.status(200).json({ message: "Academic Year deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
